@@ -7,19 +7,24 @@
 <style>
 body{margin:0;background:#06020e;overflow:hidden}
 video{width:100%;height:100vh;height:100dvh;display:block;object-fit:contain}
+#hint{position:fixed;bottom:calc(9vh + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);pointer-events:none;color:#fff4fa;background:#31132cdd;border:1px solid #ffbbdb77;border-radius:32px;padding:11px 26px;font:500 17px system-ui;box-shadow:0 4px 24px #ed649633;animation:notice 3s forwards}
+@keyframes notice{0%,100%{opacity:0}10%,85%{opacity:1}}
 </style>
 <video muted autoplay playsinline loop preload="auto" aria-label="Işıltılar içinde açılan zambak buketi" src="buket.mp4"></video>
 <audio loop preload="auto" src="muzik.mp3"></audio>
+<div id="hint">Dokun</div>
 <script>
 const video=document.querySelector('video');
 const music=document.querySelector('audio');
+const hint=document.getElementById('hint');
+setTimeout(()=>hint.remove(),3000);
 function start(){
   if(document.hidden)return;
   if(video.paused)video.play().catch(()=>music.pause());
   if(music.paused)music.play().catch(()=>{});
 }
 for(const event of ['click','touchend','keydown']){
-  document.addEventListener(event,start,{passive:true});
+  document.addEventListener(event,()=>{hint.remove();start()},{passive:true});
 }
 document.onvisibilitychange=()=>{
   if(document.hidden){music.pause();video.pause()}else start();
