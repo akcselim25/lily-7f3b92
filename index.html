@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Senin için 🌸</title>
+<meta name="theme-color" content="#06020e">
+<style>
+body{margin:0;background:#06020e;overflow:hidden}
+video{width:100%;height:100vh;height:100dvh;display:block;object-fit:contain}
+button{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);border:1px solid #ffc9db;background:#360d22;color:white;padding:16px 28px;border-radius:40px;font:18px system-ui}
+</style>
+<video muted autoplay playsinline loop preload="auto" aria-label="Işıltılar içinde açılan zambak buketi" src="buket.mp4"></video>
+<button hidden>▶ İzle</button>
+<script>
+const v=document.querySelector('video'),btn=document.querySelector('button');
+function start(){v.muted=true;v.play().catch(()=>btn.hidden=false)}
+btn.onclick=start;
+v.onplaying=()=>btn.hidden=true;
+v.onpause=()=>btn.hidden=false;
+document.onvisibilitychange=()=>{if(!document.hidden)start()};
+start();
+</script>
+</html>
